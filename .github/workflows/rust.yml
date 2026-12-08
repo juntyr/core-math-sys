@@ -18,8 +18,6 @@ jobs:
         toolchain: [stable, "1.85"]
     steps:
     - uses: actions/checkout@v4
-      with:
-        submodules: recursive
     - name: Install Rust ${{ matrix.toolchain }}
       run: rustup toolchain install ${{ matrix.toolchain }} --profile minimal
     - name: Run tests
@@ -39,8 +37,6 @@ jobs:
           - { features: "f16,f128", cc: clang }
     steps:
     - uses: actions/checkout@v4
-      with:
-        submodules: recursive
     - name: Install nightly
       run: rustup toolchain install nightly --profile minimal
     - name: Run tests

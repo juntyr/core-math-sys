@@ -10,7 +10,6 @@ repository = "https://github.com/jdh8/core-math-sys"
 license = "MIT"
 categories = ["mathematics", "no-std"]
 keywords = ["floating-point", "trigonometry", "exponential", "logarithm", "special-functions"]
-exclude = ["/vendor/**/*.wc", "/vendor/doc"]
 
 [features]
 f16 = []
@@ -22,6 +21,9 @@ all-features = true
 [profile.dev]
 debug = "line-tables-only"
 opt-level = 3
+
+[dependencies]
+core-math-src = { version = "0.1.0" }
 
 [build-dependencies]
 cc = { version = "1.2", features = ["parallel"] }

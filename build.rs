@@ -1,5 +1,5 @@
 fn sources(
-    parent: &str,
+    parent: impl AsRef<std::path::Path>,
     suffix: &str,
 ) -> std::io::Result<impl Iterator<Item = std::path::PathBuf>> {
     Ok(std::fs::read_dir(parent)?
@@ -17,16 +17,23 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Ok(());
     }
 
+    let core_math_src = std::env::var("DEP_CORE_MATH_SRC_ROOT")
+        .map(std::path::PathBuf::from)
+        .expect("missing core-math-src dependency");
+
     let feature = |name: &str| std::env::var_os(format!("CARGO_FEATURE_{name}")).is_some();
 
-    let mut files: Vec<_> = sources("vendor/src/binary32", "f.c")?
-        .chain(sources("vendor/src/binary64", ".c")?)
+    let mut files: Vec<_> = sources(core_math_src.join("src").join("binary32"), "f.c")?
+        .chain(sources(core_math_src.join("src").join("binary64"), ".c")?)
         .collect();
     if feature("F16") {
-        files.extend(sources("vendor/src/binary16", "f16.c")?);
+        files.extend(sources(
+            core_math_src.join("src").join("binary16"),
+            "f16.c",
+        )?);
     }
     if feature("F128") {
-        files.extend(sources("vendor/src/binary128", "q.c")?);
+        files.extend(sources(core_math_src.join("src").join("binary128"), "q.c")?);
     }
 
     let mut builder = cc::Build::new();
